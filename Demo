@@ -1,0 +1,23 @@
+from fastapi import FastAPI
+import random
+
+app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"status": "Agent Factory Running"}
+
+@app.get("/run")
+def run_task(goal: str = "build a web app"):
+    steps = [
+        "Planning task DAG...",
+        "Executing agents...",
+        "Generating code...",
+        "Optimizing result...",
+        "Finalizing output..."
+    ]
+    return {
+        "goal": goal,
+        "steps": steps,
+        "token_usage_estimate": f"{random.randint(200000,400000)} tokens"
+    }
